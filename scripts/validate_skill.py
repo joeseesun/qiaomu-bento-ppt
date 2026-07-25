@@ -36,6 +36,7 @@ REQUIRED_FILES = [
     "evals/trigger_cases.json",
     "evals/fixtures/minimal-deck.json",
     "evals/output/run_fixture.py",
+    "reports/publication.md",
 ]
 
 BUNDLED_HASHES = {

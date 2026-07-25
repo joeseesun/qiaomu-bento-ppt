@@ -11,7 +11,7 @@
 | Shell | internal gate + project `shell-gate.mjs` | both fixture checks pass |
 | Rollback | source hash unchanged; output is separate | fixture check pass |
 | Visual quality | real browser + human review | missing evidence |
-| Public install | clean remote install | pending publication |
+| Public install | `npx skills add` list + clean remote install | pass, 2026-07-26 |
 
 This report does not claim production visual quality. The fixture proves
 mechanical construction and validation only.

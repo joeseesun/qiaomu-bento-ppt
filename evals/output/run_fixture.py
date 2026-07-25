@@ -130,8 +130,7 @@ def main() -> None:
         "edit_stderr": edit.stderr.strip() if edit else "",
         "missing evidence": [
             "browser visual review",
-            "human-reviewed real-world deck quality",
-            "public install"
+            "human-reviewed real-world deck quality"
         ],
     }
     output = Path(args.output).expanduser().resolve()

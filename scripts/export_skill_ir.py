@@ -132,7 +132,6 @@ def build(root: Path) -> dict[str, Any]:
             "trust_report": "reports/trust.md",
             "output_quality_scorecard": "reports/output_quality_scorecard.md",
             "missing_evidence": [
-                "public install",
                 "cross-platform browser review",
                 "human-reviewed real-world deck quality",
             ],

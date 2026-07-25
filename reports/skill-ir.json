@@ -78,7 +78,10 @@
   ],
   "resources": {
     "assets": [
-      "assets/bento/Bento_Slides.bento.html"
+      "assets/bento/Bento_Slides.bento.html",
+      "assets/qiaomu-profile/qiaomu_avatar.jpeg",
+      "assets/qiaomu-profile/qiaomu_reward_qr.png",
+      "assets/qiaomu-profile/qiaomu_wechat_public_account_qr.jpg"
     ],
     "references": [
       "references/upstream/bento-agents.md",
@@ -101,6 +104,7 @@
     "reports": [
       "reports/output-eval.json",
       "reports/output_quality_scorecard.md",
+      "reports/publication.md",
       "reports/skill-ir.json",
       "reports/trigger-eval.json",
       "reports/trust.md"
@@ -187,7 +191,6 @@
     "trust_report": "reports/trust.md",
     "output_quality_scorecard": "reports/output_quality_scorecard.md",
     "missing_evidence": [
-      "public install",
       "cross-platform browser review",
       "human-reviewed real-world deck quality"
     ]

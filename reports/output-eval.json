@@ -35,7 +35,6 @@
   "edit_stderr": "",
   "missing evidence": [
     "browser visual review",
-    "human-reviewed real-world deck quality",
-    "public install"
+    "human-reviewed real-world deck quality"
   ]
 }

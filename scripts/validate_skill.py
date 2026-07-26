@@ -36,6 +36,13 @@ REQUIRED_FILES = [
     "evals/trigger_cases.json",
     "evals/fixtures/minimal-deck.json",
     "evals/output/run_fixture.py",
+    "examples/build_intro_deck.py",
+    "examples/qiaomu-bento-ppt-intro-deck-plan.md",
+    "examples/qiaomu-bento-ppt-intro.json",
+    "examples/qiaomu-bento-ppt-intro.bento.html",
+    "docs/assets/qiaomu-bento-ppt-hero.png",
+    "reports/intro-deck-json-validation.json",
+    "reports/intro-deck-validation.json",
     "reports/publication.md",
 ]
 

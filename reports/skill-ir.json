@@ -3,7 +3,7 @@
   "generated_at": "2026-07-26",
   "package": {
     "name": "qiaomu-bento-ppt",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "owner": "向阳乔木",
     "maturity_tier": "governed",
     "lifecycle_stage": "released",
@@ -101,13 +101,24 @@
       "evals/output/run_fixture.py",
       "evals/trigger_cases.json"
     ],
+    "examples": [
+      "examples/build_intro_deck.py",
+      "examples/qiaomu-bento-ppt-intro-deck-plan.md",
+      "examples/qiaomu-bento-ppt-intro.bento.html",
+      "examples/qiaomu-bento-ppt-intro.json"
+    ],
     "reports": [
+      "reports/intro-deck-json-validation.json",
+      "reports/intro-deck-validation.json",
       "reports/output-eval.json",
       "reports/output_quality_scorecard.md",
       "reports/publication.md",
       "reports/skill-ir.json",
       "reports/trigger-eval.json",
       "reports/trust.md"
+    ],
+    "docs": [
+      "docs/assets/qiaomu-bento-ppt-hero.png"
     ],
     "third_party_licenses": [
       "THIRD_PARTY_LICENSES/bento-MIT.txt"
@@ -190,9 +201,10 @@
     "rollback_boundary": "new output by default; overwrite requires explicit flag",
     "trust_report": "reports/trust.md",
     "output_quality_scorecard": "reports/output_quality_scorecard.md",
+    "browser_evidence": "docs/assets/qiaomu-bento-ppt-hero.png",
+    "example_deck": "examples/qiaomu-bento-ppt-intro.bento.html",
     "missing_evidence": [
-      "cross-platform browser review",
-      "human-reviewed real-world deck quality"
+      "cross-platform browser review"
     ]
   }
 }

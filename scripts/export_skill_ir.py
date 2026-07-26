@@ -107,7 +107,9 @@ def build(root: Path) -> dict[str, Any]:
             "references": files(root, "references"),
             "scripts": files(root, "scripts"),
             "evals": files(root, "evals"),
+            "examples": files(root, "examples"),
             "reports": files(root, "reports"),
+            "docs": files(root, "docs"),
             "third_party_licenses": files(root, "THIRD_PARTY_LICENSES"),
         },
         "portability": {
@@ -131,10 +133,9 @@ def build(root: Path) -> dict[str, Any]:
             "rollback_boundary": "new output by default; overwrite requires explicit flag",
             "trust_report": "reports/trust.md",
             "output_quality_scorecard": "reports/output_quality_scorecard.md",
-            "missing_evidence": [
-                "cross-platform browser review",
-                "human-reviewed real-world deck quality",
-            ],
+            "browser_evidence": "docs/assets/qiaomu-bento-ppt-hero.png",
+            "example_deck": "examples/qiaomu-bento-ppt-intro.bento.html",
+            "missing_evidence": ["cross-platform browser review"],
         },
     }
 

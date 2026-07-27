@@ -46,4 +46,16 @@ Evidence:
 ## Remaining missing evidence
 
 - Cross-platform browser visual review.
-- Human-reviewed real-world deck quality benchmark.
+
+## Upstream maintenance update — 2026-07-27
+
+- Pinned official release moved from `v1.0.9` to `v1.0.10`.
+- Shell and documentation provenance are machine-locked in
+  `upstream.lock.json`.
+- A daily workflow checks official releases and opens a review PR only; it
+  cannot merge or push directly to `main`.
+- Upstream refresh/no-op/rejection/rollback fixture: pass.
+- Regenerated example: internal gate and the upstream checkout's old-updater
+  splice gate both pass.
+- Refreshed shell browser review: editor, presentation and state interaction
+  pass with zero console warnings/errors.

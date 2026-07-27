@@ -24,6 +24,7 @@ REQUIRED_FILES = [
     "THIRD_PARTY_LICENSES/bento-MIT.txt",
     "agents/interface.yaml",
     "manifest.json",
+    "upstream.lock.json",
     "references/workflow.md",
     "references/upstream-contract.md",
     "references/upstream/bento-official-skill.md",
@@ -33,9 +34,11 @@ REQUIRED_FILES = [
     "scripts/bento_deck.py",
     "scripts/export_skill_ir.py",
     "scripts/trigger_eval.py",
+    "scripts/sync_upstream.py",
     "evals/trigger_cases.json",
     "evals/fixtures/minimal-deck.json",
     "evals/output/run_fixture.py",
+    "evals/upstream/run_fixture.py",
     "examples/build_intro_deck.py",
     "examples/qiaomu-bento-ppt-intro-deck-plan.md",
     "examples/qiaomu-bento-ppt-intro.json",
@@ -43,14 +46,17 @@ REQUIRED_FILES = [
     "docs/assets/qiaomu-bento-ppt-hero.png",
     "reports/intro-deck-json-validation.json",
     "reports/intro-deck-validation.json",
+    "reports/upstream-sync.json",
+    "reports/upstream-sync-eval.json",
     "reports/publication.md",
+    ".github/workflows/sync-bento-upstream.yml",
 ]
 
-BUNDLED_HASHES = {
-    "assets/bento/Bento_Slides.bento.html": "53b5e26344c0d8dd2b7be89ede51082b008e1719f3600925d53602a2fc047600",
-    "references/upstream/bento-agents.md": "44329896c4e1b0e5219e8f76e5bbbbd63cb11f0f85f39fde7dfaff6f6b0b5a5c",
-    "references/upstream/bento-format.md": "75800db2b1b801bd28b9c362a512c7d5a0c64d29fbd9e6f72600668e89b9ffa4",
-    "references/upstream/bento-official-skill.md": "b952ca3b95b44a83cec36c8b72b309a613ab4fe6e836701c638d98ace67960ba",
+UPSTREAM_TARGETS = {
+    "assets/bento/Bento_Slides.bento.html",
+    "references/upstream/bento-agents.md",
+    "references/upstream/bento-format.md",
+    "references/upstream/bento-official-skill.md",
 }
 
 
@@ -83,12 +89,36 @@ def validate(root: Path) -> dict[str, Any]:
     for rel in REQUIRED_FILES:
         if not (root / rel).is_file():
             failures.append(f"missing required file: {rel}")
-    for rel, expected in BUNDLED_HASHES.items():
-        path = root / rel
-        if path.is_file():
-            actual = hashlib.sha256(path.read_bytes()).hexdigest()
-            if actual != expected:
-                failures.append(f"bundled asset checksum mismatch: {rel}")
+    if (root / "upstream.lock.json").is_file():
+        try:
+            upstream_lock = json.loads((root / "upstream.lock.json").read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            failures.append(f"upstream.lock.json invalid: {exc}")
+            upstream_lock = {}
+        if upstream_lock.get("repository") != "nyblnet/bento":
+            failures.append("upstream.lock.json repository must be nyblnet/bento")
+        release = upstream_lock.get("release", {})
+        if not release.get("tag") or not re.fullmatch(r"[0-9a-f]{40}", str(release.get("commit", ""))):
+            failures.append("upstream.lock.json release tag/commit is invalid")
+        locked_files = upstream_lock.get("files", {})
+        if set(locked_files) != UPSTREAM_TARGETS:
+            failures.append("upstream.lock.json must lock exactly the four governed snapshots")
+        for rel in UPSTREAM_TARGETS:
+            path = root / rel
+            spec = locked_files.get(rel, {}) if isinstance(locked_files, dict) else {}
+            if path.is_file():
+                data = path.read_bytes()
+                if hashlib.sha256(data).hexdigest() != spec.get("sha256"):
+                    failures.append(f"bundled asset checksum mismatch: {rel}")
+                if len(data) != spec.get("bytes"):
+                    failures.append(f"bundled asset size mismatch: {rel}")
+
+    workflow = root / ".github" / "workflows" / "sync-bento-upstream.yml"
+    if workflow.is_file():
+        workflow_text = workflow.read_text(encoding="utf-8")
+        for token in ("schedule:", "pull-requests: write", "gh pr create", "sync_upstream.py"):
+            if token not in workflow_text:
+                failures.append(f"upstream workflow missing governed token: {token}")
 
     if (root / "SKILL.md").is_file():
         meta = frontmatter(root / "SKILL.md")

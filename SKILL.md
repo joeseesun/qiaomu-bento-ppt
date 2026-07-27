@@ -32,6 +32,18 @@ metadata:
 2. `references/upstream/bento-agents.md`
 3. `references/upstream/bento-format.md`
 
+当前固定 release、commit、文件来源与 SHA-256 记录在
+`upstream.lock.json`。普通 deck 任务禁止临时联网换最新版；只有用户明确提出
+维护/同步上游时，才运行：
+
+```bash
+python3 scripts/sync_upstream.py --report reports/upstream-sync-check.json
+```
+
+需要刷新时加 `--update`。脚本只接受同一个官方 GitHub release 的完整快照，
+全部暂存并验证后才替换；随后必须重跑 standalone、identity、shell、fixture 和
+browser gates。定期 GitHub workflow 只创建 PR，不直接更新 `main`。
+
 用下面的命令检查独立资产：
 
 ```bash
@@ -94,6 +106,7 @@ python3 scripts/bento_deck.py build deck.json \
 - **Quality gate**：无越界、关键文字过小、空 notes、断链、无动效等未解释 warning。
 - **Browser gate**：真实打开后检查封面、至少一页内容页、演示模式、字体/图片/图表和无横向溢出。
 - **Rollback boundary**：默认写新文件；源 `.bento.html` 与源资料保持不变。
+- **Upstream gate**：`upstream.lock.json` 与四个内置快照的 SHA-256 必须一致；自动同步只能开 PR，合并前仍需浏览器复核。
 - 缺少浏览器、人工审阅、外部媒体可用性或发布安装证明时标为 `missing evidence`，不得写成“已验证”。
 
 ## Output Contract
@@ -107,7 +120,7 @@ python3 scripts/bento_deck.py build deck.json \
 ## Permissions And Exclusions
 
 - 允许：读取用户指定资料和 skill 内置 shell/规范；在任务输出目录写计划、JSON、报告和新 deck；运行 Python 校验与本地浏览器。
-- 需用户明确授权：联网更新 shell/素材、覆盖既有 deck、把大型媒体改成外链、修改 bento 项目源码。
+- 需用户明确授权：手动联网更新 shell/规范、覆盖既有 deck、把大型媒体改成外链、修改 bento 项目源码。仓库维护者启用的定期同步 workflow 仅限官方 release 元数据和快照，并只创建待审 PR。
 - 禁止：发布/部署/release、触碰签名密钥、向 `main` 直接推送、把 token/cookie/账号写入 deck 或报告。
 
 版权与联系：Copyright (c) 向阳乔木 ·

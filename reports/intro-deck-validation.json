@@ -26,8 +26,10 @@
       "errors": []
     },
     "project": {
-      "ran": false,
-      "ok": null
+      "ran": true,
+      "ok": true,
+      "stdout": "conformance gate: old-updater splice contract OK",
+      "stderr": ""
     }
   },
   "rollback_boundary": "source unchanged; output written separately"

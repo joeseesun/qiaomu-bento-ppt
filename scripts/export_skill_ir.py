@@ -110,6 +110,7 @@ def build(root: Path) -> dict[str, Any]:
             "examples": files(root, "examples"),
             "reports": files(root, "reports"),
             "docs": files(root, "docs"),
+            "workflows": files(root, ".github"),
             "third_party_licenses": files(root, "THIRD_PARTY_LICENSES"),
         },
         "portability": {
@@ -135,6 +136,8 @@ def build(root: Path) -> dict[str, Any]:
             "output_quality_scorecard": "reports/output_quality_scorecard.md",
             "browser_evidence": "docs/assets/qiaomu-bento-ppt-hero.png",
             "example_deck": "examples/qiaomu-bento-ppt-intro.bento.html",
+            "upstream_lock": "upstream.lock.json",
+            "upstream_sync_evidence": "reports/upstream-sync-eval.json",
             "missing_evidence": ["cross-platform browser review"],
         },
     }

@@ -25,10 +25,10 @@ compatibility:
   trust:
     source_tier: "local skill package with pinned MIT-licensed bento shell and reference snapshots"
     remote_inline_execution: "forbid"
-    remote_metadata_policy: "not required for normal execution; official bento updates only when user permits"
+    remote_metadata_policy: "not required for normal execution; maintainers may sync one coherent official GitHub release through a review PR"
     generated_public_claims: "evidence-bound"
   permissions:
-    network: "not required; optional official bento updates or user-approved assets only"
+    network: "not required for deck generation; maintenance sync is limited to official nyblnet/bento release metadata and files"
     file_read: "user-provided sources, existing decks, and bundled skill assets"
     file_write: "deck plan, document JSON, reports, and new .bento.html outputs; no source overwrite by default"
     subprocess: "Python validation/build scripts and browser launch; optional upstream shell gate"
@@ -53,5 +53,6 @@ gates:
     - "rollback boundary"
     - "identity preservation"
     - "shell gate"
+    - "release-locked upstream provenance and rollback-tested sync"
     - "browser review or explicit missing evidence"
     - "public claim guard"

@@ -1,9 +1,9 @@
 {
   "schema_version": "2.0.0-qiaomu-lite",
-  "generated_at": "2026-07-26",
+  "generated_at": "2026-07-27",
   "package": {
     "name": "qiaomu-bento-ppt",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "owner": "向阳乔木",
     "maturity_tier": "governed",
     "lifecycle_stage": "released",
@@ -93,13 +93,15 @@
     "scripts": [
       "scripts/bento_deck.py",
       "scripts/export_skill_ir.py",
+      "scripts/sync_upstream.py",
       "scripts/trigger_eval.py",
       "scripts/validate_skill.py"
     ],
     "evals": [
       "evals/fixtures/minimal-deck.json",
       "evals/output/run_fixture.py",
-      "evals/trigger_cases.json"
+      "evals/trigger_cases.json",
+      "evals/upstream/run_fixture.py"
     ],
     "examples": [
       "examples/build_intro_deck.py",
@@ -115,10 +117,15 @@
       "reports/publication.md",
       "reports/skill-ir.json",
       "reports/trigger-eval.json",
-      "reports/trust.md"
+      "reports/trust.md",
+      "reports/upstream-sync-eval.json",
+      "reports/upstream-sync.json"
     ],
     "docs": [
       "docs/assets/qiaomu-bento-ppt-hero.png"
+    ],
+    "workflows": [
+      ".github/workflows/sync-bento-upstream.yml"
     ],
     "third_party_licenses": [
       "THIRD_PARTY_LICENSES/bento-MIT.txt"
@@ -147,11 +154,11 @@
     "trust": {
       "source_tier": "local skill package with pinned MIT-licensed bento shell and reference snapshots",
       "remote_inline_execution": "forbid",
-      "remote_metadata_policy": "not required for normal execution; official bento updates only when user permits",
+      "remote_metadata_policy": "not required for normal execution; maintainers may sync one coherent official GitHub release through a review PR",
       "generated_public_claims": "evidence-bound"
     },
     "permissions": {
-      "network": "not required; optional official bento updates or user-approved assets only",
+      "network": "not required for deck generation; maintenance sync is limited to official nyblnet/bento release metadata and files",
       "file_read": "user-provided sources, existing decks, and bundled skill assets",
       "file_write": "deck plan, document JSON, reports, and new .bento.html outputs; no source overwrite by default",
       "subprocess": "Python validation/build scripts and browser launch; optional upstream shell gate",
@@ -181,6 +188,7 @@
       "rollback boundary",
       "identity preservation",
       "shell gate",
+      "release-locked upstream provenance and rollback-tested sync",
       "browser review or explicit missing evidence",
       "public claim guard"
     ]
@@ -203,6 +211,8 @@
     "output_quality_scorecard": "reports/output_quality_scorecard.md",
     "browser_evidence": "docs/assets/qiaomu-bento-ppt-hero.png",
     "example_deck": "examples/qiaomu-bento-ppt-intro.bento.html",
+    "upstream_lock": "upstream.lock.json",
+    "upstream_sync_evidence": "reports/upstream-sync-eval.json",
     "missing_evidence": [
       "cross-platform browser review"
     ]
